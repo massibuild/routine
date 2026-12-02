@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Projets</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Projets">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{color-scheme:dark;
+  --bg:#0a0a0c;--card:#131316;--card2:#1a1a1f;--line:#24242a;
+  --txt:#f4f4f5;--mut:#8b8b95;--dim:#55555e;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 40px)}
+.wrap{max-width:520px;margin:0 auto}
+header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
+h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:4px;text-transform:capitalize}
+.pct{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pct small{font-size:15px;color:var(--mut);font-weight:600}
+.btn{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:8px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.week{display:flex;align-items:center;gap:6px;margin-bottom:18px}
+.week .arrow{flex:0 0 30px;height:64px;border-radius:12px;background:transparent;border:none;color:var(--mut);font-size:18px;cursor:pointer}
+.days{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 0 9px;text-align:center;cursor:pointer;transition:border-color .15s}
+.day .dn{font-size:10px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.day .dd{font-size:16px;font-weight:700;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.day .dots{display:flex;justify-content:center;gap:3px}
+.day .dot{width:6px;height:6px;border-radius:50%;border:1.5px solid var(--dim)}
+.day.sel{border-color:var(--txt);background:var(--card2)}
+.day.today .dd{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.day.future{opacity:.35;pointer-events:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.chead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ring{width:42px;height:42px;flex:0 0 42px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:16px}
+.cname{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.cmeta{font-size:12px;color:var(--mut);margin-top:2px;font-weight:500}
+.streak{margin-left:auto;font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+.streak.on{color:var(--txt)}
+.task{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:14px;background:var(--card2);margin-top:6px;cursor:pointer;user-select:none;transition:opacity .15s}
+.task:active{transform:scale(.99)}
+.box{width:26px;height:26px;flex:0 0 26px;border-radius:8px;border:2px solid var(--dim);display:grid;place-items:center;transition:all .15s}
+.task.done .box{background:var(--acc);border-color:var(--acc)}
+.box svg{opacity:0}
+.task.done .box svg{opacity:1}
+.tl{flex:1;font-size:15px;font-weight:600}
+.task.done .tl{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--dim)}
+.cnt{display:flex;gap:4px;align-items:center}
+.pip{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.pip.f{background:var(--acc)}
+.minus{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:18px;line-height:1;cursor:pointer;margin-left:6px}
+.edit .task{cursor:default}
+.erow{display:flex;gap:6px;margin-top:6px}
+.erow input{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font:600 14px inherit;font-family:inherit;min-width:0}
+.erow input.lab{flex:1}
+.erow input.num{width:54px;text-align:center}
+.erow .del{width:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:#ff5c5c;font-size:16px;cursor:pointer}
+.add{margin-top:8px;width:100%;padding:10px;border-radius:12px;border:1px dashed var(--line);background:transparent;color:var(--mut);font:600 13px inherit;font-family:inherit;cursor:pointer}
+.ename{background:transparent;border:none;color:var(--txt);font:800 18px inherit;font-family:inherit;width:100%;padding:0}
+.ehint{font-size:11px;color:var(--dim);margin-top:6px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:12px;color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow" id="eyebrow">Aujourd'hui</div>
+      <h1 id="title">—</h1>
+    </div>
+    <div style="text-align:right">
+      <div class="pct" id="pct">0<small>%</small></div>
+    </div>
+  </header>
+
+  <div class="week">
+    <button class="arrow" id="prevW" aria-label="Semaine précédente">‹</button>
+    <div class="days" id="days"></div>
+    <button class="arrow" id="nextW" aria-label="Semaine suivante">›</button>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="foot">
+    <span id="sync">Sauvegarde locale</span>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="todayBtn">Aujourd'hui</button>
+      <button class="btn" id="editBtn">Modifier</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const LS_KEY = "massi_projets_v1";
+const DEFAULT = {
+  projects: [
+    { id:"nstw", name:"NSTW", icon:"💀", color:"#9B30FF", tasks:[
+      { id:"n1", label:"Vidéos postées", target:1 }
+    ]},
+    { id:"massibuild", name:"massibuild", icon:"◐", color:"#F4F4F5", tasks:[
+      { id:"m1", label:"Posts publiés", target:1 }
+    ]},
+    { id:"onefont", name:"onefont", icon:"Aa", color:"#4D7CFF", tasks:[
+      { id:"o1", label:"Vidéos postées", target:1 }
+    ]}
+  ],
+  log: {},
+  v2: true,
+  v3: true
+};
+
+let state = load();
+let sel = keyOf(new Date());
+let weekOffset = 0;
+let editing = false;
+
+// ---------- storage ----------
+function load(){
+  try { const r = localStorage.getItem(LS_KEY); if (r) return sanitize(JSON.parse(r)); } catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT));
+}
+function sanitize(s){
+  if (!s || !Array.isArray(s.projects)) return JSON.parse(JSON.stringify(DEFAULT));
+  if (!s.log || typeof s.log !== "object") s.log = {};
+  if (!s.v2){ const drop=["n2","m2","o2"]; s.projects.forEach(p=>p.tasks=p.tasks.filter(t=>!drop.includes(t.id))); for(const d in s.log){ drop.forEach(k=>delete s.log[d][k]); if(!Object.keys(s.log[d]).length) delete s.log[d]; } s.v2=true; }
+  if (!s.v3){ const L={n1:"Vidéos postées",m1:"Posts publiés",o1:"Vidéos postées"}; s.projects.forEach(p=>p.tasks.forEach(t=>{ t.target=1; if(L[t.id]) t.label=L[t.id]; })); for(const d in s.log) for(const k in s.log[d]) s.log[d][k]=Math.min(1,s.log[d][k]); s.v3=true; }
+  return s;
+}
+let dbRef = null, writing = false, pending = false, saveTimer = null;
+function save(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){}
+  if (!dbRef) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flush, 700);
+}
+async function flush(){
+  if (!dbRef) return;
+  if (writing){ pending = true; return; }
+  writing = true;
+  try { await dbRef.set({ json: JSON.stringify(state), updated: Date.now() }); setSync("Synchronisé ✓"); }
+  catch(e){ setSync("Sauvegarde locale"); }
+  writing = false;
+  if (pending){ pending = false; flush(); }
+}
+function setSync(t){ document.getElementById("sync").textContent = t; }
+
+(async function initDb(){
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db || !user) return;
+    const uid = await user.id();
+    if (!uid) return;
+    const ref = db.collection("data/users/" + uid).doc("projets");
+    const timer = setTimeout(()=>setSync("Sauvegarde locale"), 10000);
+    let snap = await ref.get();
+    clearTimeout(timer);
+    let d = snap && typeof snap.data === "function" ? snap.data() : snap;
+    if (d && d.json){
+      const remote = sanitize(JSON.parse(d.json));
+      state = mergeStates(remote, state);
+      try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){}
+      render();
+    }
+    dbRef = ref;
+    setSync("Synchronisé ✓");
+    flush();
+  } catch(e){ setSync("Sauvegarde locale"); }
+})();
+
+function mergeStates(remote, local){
+  // remote wins for structure; log merged day by day (max per task)
+  const out = remote;
+  for (const day in local.log){
+    out.log[day] = out.log[day] || {};
+    for (const t in local.log[day]){
+      out.log[day][t] = Math.max(out.log[day][t]||0, local.log[day][t]||0);
+    }
+  }
+  return out;
+}
+
+// ---------- dates ----------
+function keyOf(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function fromKey(k){ const [y,m,d] = k.split("-").map(Number); return new Date(y,m-1,d); }
+function addDays(d,n){ const x = new Date(d); x.setDate(x.getDate()+n); return x; }
+const todayKey = () => keyOf(new Date());
+
+// ---------- logic ----------
+function count(day, tid){ return (state.log[day] && state.log[day][tid]) || 0; }
+function projProgress(p, day){
+  let done = 0, tot = 0;
+  p.tasks.forEach(t => { const tg = Math.max(1, t.target|0); tot += tg; done += Math.min(tg, count(day,t.id)); });
+  return tot ? done/tot : 0;
+}
+function projDone(p, day){ return p.tasks.length > 0 && p.tasks.every(t => count(day,t.id) >= Math.max(1,t.target|0)); }
+function streak(p){
+  let d = new Date(), n = 0;
+  if (!projDone(p, keyOf(d))) d = addDays(d,-1);
+  while (projDone(p, keyOf(d)) && n < 3650){ n++; d = addDays(d,-1); }
+  return n;
+}
+function setCount(day, tid, v){
+  state.log[day] = state.log[day] || {};
+  if (v <= 0) delete state.log[day][tid]; else state.log[day][tid] = v;
+  if (!Object.keys(state.log[day]).length) delete state.log[day];
+  save(); render();
+}
+
+// ---------- render ----------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a0a0c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+function render(){
+  const d = fromKey(sel), tk = todayKey();
+  const diff = Math.round((fromKey(tk) - d)/86400000);
+  document.getElementById("eyebrow").textContent = diff===0 ? "Aujourd'hui" : diff===1 ? "Hier" : "Il y a " + diff + " jours";
+  document.getElementById("title").textContent = d.toLocaleDateString("fr-FR",{weekday:"long", day:"numeric", month:"short"});
+  const all = state.projects.length ? state.projects.reduce((a,p)=>a+projProgress(p,sel),0)/state.projects.length : 0;
+  document.getElementById("pct").innerHTML = Math.round(all*100) + "<small>%</small>";
+
+  // week
+  const base = addDays(new Date(), weekOffset*7);
+  const dow = (base.getDay()+6)%7; // monday = 0
+  const monday = addDays(base, -dow);
+  let wh = "";
+  for (let i=0;i<7;i++){
+    const x = addDays(monday,i), k = keyOf(x);
+    const fut = k > tk;
+    const dots = state.projects.map(p => {
+      const pr = projProgress(p,k);
+      const st = pr>=1 ? `background:${p.color};border-color:${p.color}` : pr>0 ? `border-color:${p.color}` : "";
+      return `<span class="dot" style="${st}"></span>`;
+    }).join("");
+    wh += `<div class="day${k===sel?" sel":""}${k===tk?" today":""}${fut?" future":""}" data-k="${k}">
+      <div class="dn">${x.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","").slice(0,3)}</div>
+      <div class="dd">${x.getDate()}</div><div class="dots">${dots}</div></div>`;
+  }
+  document.getElementById("days").innerHTML = wh;
+  document.getElementById("nextW").style.visibility = weekOffset<0 ? "visible" : "hidden";
+
+  // projects
+  const list = document.getElementById("list");
+  list.className = editing ? "edit" : "";
+  list.innerHTML = state.projects.map(p => editing ? editCard(p) : card(p)).join("") +
+    (editing ? `<button class="add" id="addProj">+ Ajouter un projet</button>` : "");
+  document.getElementById("editBtn").textContent = editing ? "Terminé" : "Modifier";
+}
+
+function card(p){
+  const pr = projProgress(p, sel), s = streak(p);
+  const C = 2*Math.PI*17;
+  const doneCount = p.tasks.filter(t=>count(sel,t.id)>=Math.max(1,t.target|0)).length;
+  const tasks = p.tasks.map(t => {
+    const tg = Math.max(1,t.target|0), c = count(sel,t.id), done = c>=tg;
+    let right = "";
+    if (tg>1){
+      right = `<div class="cnt">${Array.from({length:tg},(_,i)=>`<span class="pip${i<c?" f":""}"></span>`).join("")}</div>` +
+        (c>0 ? `<button class="minus" data-minus="${t.id}" aria-label="Retirer">−</button>` : "");
+    }
+    return `<div class="task${done?" done":""}" data-t="${t.id}" data-tg="${tg}">
+      <div class="box">${CHECK}</div><div class="tl">${esc(t.label)}${tg>1?` <span style="color:var(--mut);font-weight:500">${Math.min(c,tg)}/${tg}</span>`:""}</div>${right}</div>`;
+  }).join("");
+  return `<div class="card" style="--acc:${p.color}">
+    <div class="chead">
+      <div class="ring"><svg width="42" height="42"><circle cx="21" cy="21" r="17" stroke="#24242a" stroke-width="4" fill="none"/>
+        <circle cx="21" cy="21" r="17" stroke="${p.color}" stroke-width="4" fill="none" stroke-linecap="round"
+        stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pr)}" style="transition:stroke-dashoffset .3s"/></svg>
+        <span style="font-size:${p.icon && p.icon.length>1 && !/\p{Extended_Pictographic}/u.test(p.icon)?"12px;font-weight:800":"16px"}">${esc(p.icon||"")}</span></div>
+      <div><div class="cname">${esc(p.name)}</div><div class="cmeta">${doneCount}/${p.tasks.length} fait${doneCount>1?"s":""}</div></div>
+      <div class="streak${s>0?" on":""}">🔥 ${s} j</div>
+    </div>${tasks || '<div class="ehint">Aucune tâche — appuie sur Modifier.</div>'}</div>`;
+}
+
+function editCard(p){
+  return `<div class="card" style="--acc:${p.color}" data-p="${p.id}">
+    <div class="chead" style="margin-bottom:6px">
+      <input class="ename" data-pname="${p.id}" value="${esc(p.name)}">
+      <input type="color" data-pcolor="${p.id}" value="${esc(p.color)}" style="width:34px;height:34px;border:none;background:none;padding:0">
+      <button class="minus" data-pdel="${p.id}" style="color:#ff5c5c;margin:0" aria-label="Supprimer le projet">×</button>
+    </div>
+    ${p.tasks.map(t=>`<div class="erow">
+      <input class="lab" data-tl="${p.id}|${t.id}" value="${esc(t.label)}">
+      <button class="del" data-tdel="${p.id}|${t.id}" aria-label="Supprimer">✕</button></div>`).join("")}
+    <button class="add" data-tadd="${p.id}">+ Ajouter une tâche</button>
+  </div>`;
+}
+
+// ---------- events ----------
+const findP = id => state.projects.find(p=>p.id===id);
+const findT = s => { const [pid,tid] = s.split("|"); const p = findP(pid); return p && p.tasks.find(t=>t.id===tid); };
+const uid = () => Math.random().toString(36).slice(2,8);
+
+document.getElementById("list").addEventListener("click", e => {
+  const m = e.target.closest("[data-minus]");
+  if (m){ e.stopPropagation(); setCount(sel, m.dataset.minus, count(sel,m.dataset.minus)-1); return; }
+  const tadd = e.target.closest("[data-tadd]");
+  if (tadd){ findP(tadd.dataset.tadd).tasks.push({id:uid(), label:"Nouvelle tâche", target:1}); save(); render(); return; }
+  const tdel = e.target.closest("[data-tdel]");
+  if (tdel){ const [pid,tid] = tdel.dataset.tdel.split("|"); const p = findP(pid); p.tasks = p.tasks.filter(t=>t.id!==tid); save(); render(); return; }
+  const pdel = e.target.closest("[data-pdel]");
+  if (pdel){ const p = findP(pdel.dataset.pdel);
+    if (pdel.dataset.armed){ state.projects = state.projects.filter(x=>x!==p); save(); render(); }
+    else { pdel.dataset.armed = "1"; pdel.textContent = "Sûr ?"; pdel.style.width="auto"; pdel.style.padding="0 8px"; toast("Appuie encore pour supprimer " + p.name); }
+    return; }
+  if (e.target.closest("#addProj")){ state.projects.push({id:uid(), name:"Nouveau projet", icon:"✦", color:"#22C55E", tasks:[{id:uid(),label:"Tâche du jour",target:1}]}); save(); render(); return; }
+  if (editing) return;
+  const t = e.target.closest(".task");
+  if (t){
+    const tg = +t.dataset.tg, c = count(sel, t.dataset.t);
+    const next = tg>1 ? (c>=tg ? 0 : c+1) : (c>=1 ? 0 : 1);
+    setCount(sel, t.dataset.t, next);
+    if (navigator.vibrate) try{ navigator.vibrate(8); }catch(_){}
+    const p = state.projects.find(p=>p.tasks.some(x=>x.id===t.dataset.t));
+    if (p && projDone(p, sel) && next>c) toast(p.name + " : journée bouclée 🔥");
+  }
+});
+document.getElementById("list").addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.pname){ findP(el.dataset.pname).name = el.value.trim() || "Projet"; save(); }
+  else if (el.dataset.pcolor){ findP(el.dataset.pcolor).color = el.value; save(); render(); }
+  else if (el.dataset.tl){ findT(el.dataset.tl).label = el.value.trim() || "Tâche"; save(); }
+  else if (el.dataset.tt){ findT(el.dataset.tt).target = Math.min(20, Math.max(1, parseInt(el.value)||1)); save(); }
+});
+document.getElementById("days").addEventListener("click", e => {
+  const d = e.target.closest(".day"); if (!d || d.classList.contains("future")) return;
+  sel = d.dataset.k; render();
+});
+document.getElementById("prevW").onclick = () => { weekOffset--; sel = keyOf(addDays(fromKey(sel),-7)); render(); };
+document.getElementById("nextW").onclick = () => { if (weekOffset<0){ weekOffset++; let n = addDays(fromKey(sel),7); if (keyOf(n)>todayKey()) n = new Date(); sel = keyOf(n); render(); } };
+document.getElementById("todayBtn").onclick = () => { weekOffset = 0; sel = todayKey(); render(); };
+document.getElementById("editBtn").onclick = () => { editing = !editing; render(); };
+
+let tt;
+function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("show"), 1800); }
+
+// refresh "today" when the app is reopened on a new day
+let lastToday = todayKey();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && todayKey() !== lastToday){ lastToday = todayKey(); weekOffset = 0; sel = lastToday; render(); }
+});
+
+render();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

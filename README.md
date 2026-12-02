@@ -6,3 +6,8 @@ Installation sur iPhone : ouvrir le lien dans Safari → Partager → « Sur l'�
 Sur Android : Chrome → menu ⋮ → « Installer l'application ».
 
 Les cases cochées sont enregistrées sur le téléphone uniquement.
+
+## Projets
+
+App sœur dans `projets/` : suivi quotidien des projets (NSTW, massibuild, onefont), une case par jour et par projet.
+Lien : https://massibuild.github.io/routine/projets/
