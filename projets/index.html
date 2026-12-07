@@ -68,6 +68,11 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:4px;text-tran
 .ename{background:transparent;border:none;color:var(--txt);font:800 18px inherit;font-family:inherit;width:100%;padding:0}
 .ehint{font-size:11px;color:var(--dim);margin-top:6px}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:12px;color:var(--dim)}
+.note{margin-top:22px}
+.note h2{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.note p{font-size:12px;color:var(--mut);margin-bottom:10px}
+.note textarea{width:100%;min-height:220px;resize:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;color:var(--txt);font:500 16px/1.55 inherit;font-family:inherit;outline:none}
+.note textarea:focus{border-color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 </style>
@@ -91,6 +96,12 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:4px;text-tran
   </div>
 
   <div id="list"></div>
+
+  <section class="note">
+    <h2>Où j'en suis</h2>
+    <p id="noteState">Enregistré automatiquement</p>
+    <textarea id="note" spellcheck="true" autocapitalize="sentences"></textarea>
+  </section>
 
   <div class="foot">
     <span id="sync">Sauvegarde locale</span>
@@ -119,7 +130,8 @@ const DEFAULT = {
   ],
   log: {},
   v2: true,
-  v3: true
+  v3: true,
+  note: "onefont.io\n→ \n\nNEVERSPINTHEWHEEL\n→ \n\nokjesors\n→ \n\nAmicisView\n→ "
 };
 
 let state = load();
@@ -137,6 +149,7 @@ function sanitize(s){
   if (!s.log || typeof s.log !== "object") s.log = {};
   if (!s.v2){ const drop=["n2","m2","o2"]; s.projects.forEach(p=>p.tasks=p.tasks.filter(t=>!drop.includes(t.id))); for(const d in s.log){ drop.forEach(k=>delete s.log[d][k]); if(!Object.keys(s.log[d]).length) delete s.log[d]; } s.v2=true; }
   if (!s.v3){ const L={n1:"Vidéos postées",m1:"Posts publiés",o1:"Vidéos postées"}; s.projects.forEach(p=>p.tasks.forEach(t=>{ t.target=1; if(L[t.id]) t.label=L[t.id]; })); for(const d in s.log) for(const k in s.log[d]) s.log[d][k]=Math.min(1,s.log[d][k]); s.v3=true; }
+  if (typeof s.note !== "string") s.note = "onefont.io\n→ \n\nNEVERSPINTHEWHEEL\n→ \n\nokjesors\n→ \n\nAmicisView\n→ ";
   return s;
 }
 let dbRef = null, writing = false, pending = false, saveTimer = null;
@@ -353,6 +366,18 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden && todayKey() !== lastToday){ lastToday = todayKey(); weekOffset = 0; sel = lastToday; render(); }
 });
 
+const noteEl = document.getElementById("note");
+function growNote(){ noteEl.style.height = "auto"; noteEl.style.height = Math.max(220, noteEl.scrollHeight + 2) + "px"; }
+function fillNote(){ if (document.activeElement !== noteEl){ noteEl.value = state.note || ""; growNote(); } }
+let noteTimer;
+noteEl.addEventListener("input", () => {
+  growNote(); document.getElementById("noteState").textContent = "…";
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => { state.note = noteEl.value; save(); document.getElementById("noteState").textContent = "Enregistré automatiquement"; }, 400);
+});
+noteEl.addEventListener("blur", () => { clearTimeout(noteTimer); state.note = noteEl.value; save(); });
+const _render = render;
+render = function(){ _render(); fillNote(); };
 render();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
